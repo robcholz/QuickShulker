@@ -33,7 +33,7 @@ public abstract class AbstractContainerScreenMixin {
         }
     }
 
-    @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", at = @At("HEAD"), cancellable = true)
     private void onSlotClicked(Slot slot, int slotIndex, int button, ContainerInput containerInput, CallbackInfo ci) {
         if (slot == null || !slot.hasItem()) return;
         ItemStack stack = slot.getItem();
